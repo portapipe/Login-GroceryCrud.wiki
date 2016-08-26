@@ -21,6 +21,11 @@ If you don't want to use this tool you can just ignore all this page, it's all o
 #### Install
 All the content, even the GRID page, is all into these 3 files!
 You must visit the page `yourGroceryCrudURL.com/login/manage_permissions` and you're just ready to go!
+To connect your user permission field to this tool you just need a line on you GC users page:
+```php
+$crud->set_relation('permissions','crud_permissions','name');
+```
+Now the "permissions" field will show you a dropdown with ALL your permissions groups!
 #### Configuration
 Create new groups and choose which tables they can have the permission for.
 #### The Code?
