@@ -77,4 +77,31 @@ if(extractPermission("A",false,"article")){
 ```
 We use "A" because (few lines above) the "A" is for the Add permission.
 
-###### IDOnly
+##### Single Functions
+Check if a current logged user can make the relative action. Every function return a boolean.
+- IDOnly($table_name)
+- canSeeList($table_name)
+- canSeeSingle($table_name)
+- canAdd($table_name)
+- canEdit($table_name)
+- canDelete($table_name)
+```php
+//example
+if(IDOnly('articles')){
+    echo "You can see JUST your articles, ".$this->login_model->name();
+    if(canAdd('articles')){
+        echo ", and you can add a new article by clicking above.";
+    }else{
+        echo ", but you can't add a new article.";
+    }
+}
+/*
+OUTPUT
+if id only and can add:
+'You can see JUST your articles, portapipe, and you can add a new article by clicking above.'
+if id only but can't add:
+'You can see JUST your articles, portapipe, but you can't add a new article.'
+if not id only
+''
+*/
+```
