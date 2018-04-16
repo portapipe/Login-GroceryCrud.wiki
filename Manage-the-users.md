@@ -25,3 +25,4 @@ function encrypt_password_callback($post_array) {
 	return $post_array;
 }  
 ```
+If you change the password you can use the callback_before_update() function but you have to check if the password is really changed THEN convert it to md5, because you should double-md5 the password and this is not good. Your concern :)
