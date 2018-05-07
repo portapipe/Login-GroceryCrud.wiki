@@ -20,7 +20,7 @@ If you need to use MD5 encryption, add this just above the $output row:
 ```
 and after the users() function:
 ```
-function encrypt_password_callback($post_array) {
+function use_md5_password($post_array) {
 	$post_array['password'] = md5($post_array['password']);
 	return $post_array;
 }  
